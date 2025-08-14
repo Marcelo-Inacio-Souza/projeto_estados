@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Estados do Brasil</title>
+    <style>
+        :root {
+            --bg-color-light: #ffffff;
+            --text-color-light: #000000;
+            --bg-color-dark: #121212;
+            --text-color-dark: #e0e0e0;
+            --table-bg-light: #f9f9f9;
+            --table-bg-dark: #1e1e1e;
+            --btn-bg-light: #f0f0f0;
+            --btn-bg-dark: #333333;
+            --btn-text-light: #000;
+            --btn-text-dark: #fff;
+            --footer-bg-light: #eee;
+            --footer-bg-dark: #222;
+            --header-bg-light: #eee;
+            --header-bg-dark: #222;
+            --header-border-color-light: #ccc;
+            --header-border-color-dark: #444;
+        }
+
+        body {
+            background-color: var(--bg-color-dark);
+            color: var(--text-color-dark);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 70px 20px 60px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Menu fixo no topo */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--header-bg-dark);
+            border-bottom: 1px solid var(--header-border-color-dark);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: center; /* centraliza o conteúdo */
+            gap: 15px;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        header h1 {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            margin: 0;
+            font-size: 1.5em;
+            user-select: none;
+        }
+
+        button {
+            cursor: pointer;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            background-color: var(--btn-bg-dark);
+            color: var(--btn-text-dark);
+            font-weight: bold;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--table-bg-dark);
+            color: var(--text-color-dark);
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 8px 12px;
+            border: 1px solid #444;
+            text-align: left;
+        }
+
+        th {
+            background-color: #333;
+        }
+
+        tr:nth-child(even) {
+            background-color: #2a2a2a;
+        }
+
+        tr:hover {
+            background-color: #444;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--footer-bg-dark);
+            color: var(--text-color-dark);
+            text-align: center;
+            padding: 10px 0;
+            font-size: 0.9em;
+            box-shadow: 0 -1px 5px rgba(0,0,0,0.3);
+            user-select: none;
+        }
+
+        /* Modo claro */
+        body.light-mode {
+            background-color: var(--bg-color-light);
+            color: var(--text-color-light);
+        }
+        body.light-mode header {
+            background-color: var(--header-bg-light);
+            border-bottom: 1px solid var(--header-border-color-light);
+            box-shadow: none;
+        }
+        body.light-mode button {
+            background-color: var(--btn-bg-light);
+            color: var(--btn-text-light);
+        }
+        body.light-mode button:hover {
+            background-color: #ddd;
+        }
+        body.light-mode table {
+            background-color: var(--table-bg-light);
+            color: var(--text-color-light);
+        }
+        body.light-mode th {
+            background-color: #ddd;
+            color: var(--text-color-light);
+        }
+        body.light-mode tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        body.light-mode tr:hover {
+            background-color: #ccc;
+        }
+        body.light-mode footer {
+            background-color: var(--footer-bg-light);
+            color: var(--text-color-light);
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Estados do Brasil</h1>
+        <button id="importBtn">Importar Dados</button>
+        <button id="newStateBtn">Cadastrar Novo Estado</button>
+        <button id="toggleModeBtn">Alternar para modo claro</button>
+    </header>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Sigla</th>
+                <th>Região</th>
+                <th>Capital</th>
+                <th>População</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for estado in estados %}
+            <tr>
+                <td>{{ estado.id }}</td>
+                <td>{{ estado.nome }}</td>
+                <td>{{ estado.sigla }}</td>
+                <td>{{ estado.regiao }}</td>
+                <td>{{ estado.capital or 'N/A' }}</td>
+                <td>{{ estado.populacao or 0 }}</td>
+                <td><a href="/editar/{{ estado.id }}">Editar</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <footer>
+        Projeto desenvolvido por Marcelo Inácio de Souza para estudos
+    </footer>
+
+    <script>
+        const toggleBtn = document.getElementById('toggleModeBtn');
+        const body = document.body;
+
+        function updateButtonText() {
+            if (body.classList.contains('light-mode')) {
+                toggleBtn.textContent = 'Alternar para modo escuro';
+            } else {
+                toggleBtn.textContent = 'Alternar para modo claro';
+            }
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            updateButtonText();
+        });
+
+        updateButtonText();
+    </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Editar Estado</h2>
+
+<form method="POST">
+    <label>Nome:</label><br>
+    <input type="text" name="nome" value="{{ estado.nome }}"><br>
+
+    <label>Sigla:</label><br>
+    <input type="text" name="sigla" value="{{ estado.sigla }}"><br>
+
+    <label>Região:</label><br>
+    <input type="text" name="regiao" value="{{ estado.regiao }}"><br>
+
+    <label>Capital:</label><br>
+    <input type="text" name="capital" value="{{ estado.capital }}"><br>
+
+    <label>População:</label><br>
+    <input type="number" name="populacao" value="{{ estado.populacao }}"><br><br>
+
+    <button class="btn" type="submit">Salvar</button>
+    <a class="btn" href="{{ url_for('index') }}">Cancelar</a>
+</form>
+{% endblock %}
